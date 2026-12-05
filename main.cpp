@@ -2,6 +2,7 @@
 #include <stdexcept>
 #include "Employee.h"
 #include "ProductionWorker.h"
+#include "ShiftSupervisor.h"
 #include <limits>
 
 void testEmployeeClass()
@@ -190,10 +191,101 @@ catch (const std::invalid_argument& error)
 }
 }
 
+void testShiftSupervisorClass()
+{
+    ShiftSupervisor supervisor("Alice Smith", "SS001", "2022-05-01", 60000.0, 5000.0);
+
+    supervisor.print();
+
+    std::cout << "\n--- Testing Accessors ---\n";
+
+    std::cout << supervisor.getName() << '\n';
+    std::cout << supervisor.getEmployeeNumber() << '\n';
+    std::cout << supervisor.getHireDate() << '\n';
+    std::cout << supervisor.getAnnualSalary() << '\n';
+    std::cout << supervisor.getAnnualBonus() << '\n';
+
+    std::cout << "\n--- Testing Mutators ---\n";
+
+    supervisor.setAnnualSalary(65000.0);
+    supervisor.setAnnualBonus(6000.0);
+
+    supervisor.print();
+
+    std::cout << "\n--- Testing Invalid Salary ---\n";
+
+    try
+    {
+        supervisor.setAnnualSalary(-10000.0);
+        std::cout << "FAIL: Invalid salary accepted.\n";
+    }
+    catch (const std::invalid_argument& error)
+    {
+        std::cout << "PASS: " << error.what() << '\n';
+    }
+
+    std::cout << "\n--- Testing Invalid Bonus ---\n";
+
+    try
+    {
+        supervisor.setAnnualBonus(-2000.0);
+        std::cout << "FAIL: Invalid bonus accepted.\n";
+    }
+    catch (const std::invalid_argument& error)
+    {
+        std::cout << "PASS: " << error.what() << '\n';
+    }
+
+    std::cout << "\n--- Testing State Preservation ---\n";
+
+std::cout << "Current salary: " << supervisor.getAnnualSalary() << '\n';
+
+std::cout << "Current bonus: " << supervisor.getAnnualBonus() << '\n';
+
+std::cout << "\n--- Testing Boundary Values ---\n";
+
+supervisor.setAnnualSalary(0.0);
+supervisor.setAnnualBonus(0.0);
+
+supervisor.print();
+
+std::cout << "\n--- Testing Invalid Supervisor Construction ---\n";
+
+try
+{
+    ShiftSupervisor invalidSupervisor(
+        "Alice Smith", "SS002",
+        "2022-05-01", 60000.0, -2000.0);
+
+    std::cout << "FAIL: Invalid bonus accepted.\n";
+}
+catch (const std::invalid_argument& error)
+{
+    std::cout << "PASS: " << error.what() << '\n';
+}
+
+std::cout << "\n--- Testing Nonfinite Salary ---\n";
+
+try
+{
+    supervisor.setAnnualSalary(
+        std::numeric_limits<double>::quiet_NaN());
+
+    std::cout << "FAIL: NaN salary accepted.\n";
+}
+catch (const std::invalid_argument& error)
+{
+    std::cout << "PASS: " << error.what() << '\n';
+}
+
+std::cout << "Current salary: " << supervisor.getAnnualSalary() << '\n';
+}
+
 int main()
 {
     testEmployeeClass();
     testProductionWorkerClass();
+    testShiftSupervisorClass();
 
     return 0;
 }
