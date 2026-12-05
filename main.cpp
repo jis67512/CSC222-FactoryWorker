@@ -3,6 +3,7 @@
 #include "Employee.h"
 #include "ProductionWorker.h"
 #include "ShiftSupervisor.h"
+#include "TeamLeader.h"
 #include <limits>
 
 void testEmployeeClass()
@@ -281,11 +282,165 @@ catch (const std::invalid_argument& error)
 std::cout << "Current salary: " << supervisor.getAnnualSalary() << '\n';
 }
 
+void testTeamLeaderClass()
+{
+    std::cout << "\n--- Testing TeamLeader ---\n";
+
+    TeamLeader leader("Nia Lewis", "TL001", "2021-03-18", 1, 28.0, 450.0, 20.0, 14.0);
+
+    leader.print();
+
+    std::cout << "\n--- Testing Accessors ---\n";
+
+std::cout << leader.getName() << '\n';
+std::cout << leader.getEmployeeNumber() << '\n';
+std::cout << leader.getHireDate() << '\n';
+
+std::cout << leader.getShift() << '\n';
+std::cout << leader.getHourlyRate() << '\n';
+
+std::cout << leader.getMonthlyBonus() << '\n';
+std::cout << leader.getRequiredHours() << '\n';
+std::cout << leader.getAttendedHours() << '\n';
+
+std::cout << "\n--- Testing Mutators ---\n";
+
+leader.setMonthlyBonus(500.0);
+leader.setRequiredHours(20.0);
+leader.setAttendedHours(25.0);
+
+leader.print();
+
+std::cout << "\n--- Testing TeamLeader Function Hiding ---\n";
+
+leader.print();
+
+std::cout << '\n';
+
+leader.ProductionWorker::print();
+
+std::cout << "\n--- Testing Invalid Monthly Bonus ---\n";
+
+try
+{
+    leader.setMonthlyBonus(-100.0);
+    std::cout << "FAIL: Invalid monthly bonus accepted.\n";
+}
+catch (const std::invalid_argument& error)
+{
+    std::cout << "PASS: " << error.what() << '\n';
+}
+
+std::cout << "\n--- Testing Invalid Required Hours ---\n";
+
+try
+{
+    leader.setRequiredHours(-5.0);
+    std::cout << "FAIL: Invalid required hours accepted.\n";
+}
+catch (const std::invalid_argument& error)
+{
+    std::cout << "PASS: " << error.what() << '\n';
+}
+
+std::cout << "\n--- Testing Invalid Attended Hours ---\n";
+
+try
+{
+    leader.setAttendedHours(-10.0);
+    std::cout << "FAIL: Invalid attended hours accepted.\n";
+}
+catch (const std::invalid_argument& error)
+{
+    std::cout << "PASS: " << error.what() << '\n';
+}
+
+std::cout << "\n--- Testing State Preservation ---\n";
+
+std::cout << "Current monthly bonus: " << leader.getMonthlyBonus() << '\n';
+
+std::cout << "Current required hours: " << leader.getRequiredHours() << '\n';
+
+std::cout << "Current attended hours: " << leader.getAttendedHours() << '\n';
+
+std::cout << "\n--- Testing Boundary Values ---\n";
+
+leader.setMonthlyBonus(0.0);
+leader.setRequiredHours(0.0);
+leader.setAttendedHours(0.0);
+
+leader.print();
+
+std::cout << "\n--- Testing Invalid TeamLeader Construction ---\n";
+
+try
+{
+    TeamLeader invalidLeader(
+        "Nia Lewis", "TL002", "2021-03-18",
+        1, 28.0, 450.0, -20.0, 14.0);
+
+    std::cout << "FAIL: Invalid training hours accepted.\n";
+}
+catch (const std::invalid_argument& error)
+{
+    std::cout << "PASS: " << error.what() << '\n';
+}
+
+std::cout << "\n--- Testing Nonfinite Training Hours ---\n";
+
+try
+{
+    leader.setAttendedHours(
+        std::numeric_limits<double>::infinity());
+
+    std::cout << "FAIL: Infinite hours accepted.\n";
+}
+catch (const std::invalid_argument& error)
+{
+    std::cout << "PASS: " << error.what() << '\n';
+}
+
+std::cout << "Current attended hours: " << leader.getAttendedHours() << '\n';
+
+std::cout << "\n--- Testing Inherited Worker Invariant ---\n";
+
+try
+{
+    TeamLeader invalidLeader(
+        "Nia Lewis", "TL003", "2021-03-18",
+        3, 28.0, 450.0, 20.0, 14.0);
+
+    std::cout << "FAIL: Invalid shift accepted.\n";
+}
+catch (const std::invalid_argument& error)
+{
+    std::cout << "PASS: " << error.what() << '\n';
+}
+
+std::cout << "\n--- Testing Inherited Employee Invariant ---\n";
+
+try
+{
+    TeamLeader invalidLeader(
+        "", "TL004", "2021-03-18",
+        1, 28.0, 450.0, 20.0, 14.0);
+
+    std::cout << "FAIL: Blank name accepted.\n";
+}
+catch (const std::invalid_argument& error)
+{
+    std::cout << "PASS: " << error.what() << '\n';
+}
+
+}
+
+
 int main()
 {
     testEmployeeClass();
     testProductionWorkerClass();
     testShiftSupervisorClass();
+    testTeamLeaderClass();
 
     return 0;
 }
